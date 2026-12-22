@@ -1,0 +1,2 @@
+run_id,logical_date,baseline_mae,best_realistic_model,best_realistic_mae,best_with_weather_model,best_with_weather_mae
+manual__2026-12-22T18:00:52+00:00,2026-12-22,24.92,Linear model,23.58,"Gradient boosting, log change + weather forecast",21.63
