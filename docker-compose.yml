@@ -1,0 +1,24 @@
+# Airflow (standalone: scheduler + web UI in one container) orchestrating the warehouse
+# and forecasting projects in the sibling folders. Start the warehouse's PostgreSQL first.
+services:
+  airflow:
+    build: ./airflow
+    container_name: aq_airflow
+    command: standalone
+    ports:
+      - "127.0.0.1:8080:8080"          # Airflow UI
+    env_file: ../pakistan-air-quality-warehouse/.env
+    environment:
+      POSTGRES_HOST: host.docker.internal   # the warehouse PostgreSQL on this Mac
+      POSTGRES_PORT: "5432"
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Karachi
+      AIRFLOW__WEBSERVER__DEFAULT_UI_TIMEZONE: Asia/Karachi
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./docs:/opt/airflow/project/docs
+      - ../pakistan-air-quality-warehouse:/opt/projects/warehouse
+      - ../pakistan-pm25-forecasting:/opt/projects/forecasting:ro
